@@ -1,0 +1,22 @@
+/frontend/node_modules
+/backend/target
+/patent_data
+*.csv
+*.db
+*.log
+.env
+
+# Node.js dependencies
+/frontend/node_modules
+
+# Java build output
+/backend/target
+
+# Large data files
+/patent_data
+*.csv
+*.db
+
+# Log files and environment variables
+*.log
+.env

@@ -1,0 +1,70 @@
+======================================================================
+           PROJECT DESCRIPTION: Patent Search Explorer
+======================================================================
+
+PROJECT OVERVIEW:
+This is a full-stack web application that allows users to search through a custom dataset of Indian patent information. The project involves data processing with Python, a back-end API built with Java and Spring Boot, and a dynamic front-end user interface built with React.
+
+----------------------------------------------------------------------
+                       FILE DESCRIPTIONS
+----------------------------------------------------------------------
+
+--- Data Processing Scripts (Located in the root folder) ---
+
+* process_data.py:
+  - This script reads all the individual patent data files (CSVs) from the `/patent_data` folder and consolidates them into a single, master CSV file (`combined_patents.csv`).
+
+* create_database.py:
+  - This script takes the `combined_patents.csv` file as input and loads its entire contents into a new SQLite database file (`patents.db`). This database is the single source of truth for the back-end application.
+
+* inspect_db.py:
+  - A utility script used during development to connect to the `patents.db` file and print the schema of the 'patents' table. This was used to debug and find the exact column names.
+
+
+--- Back-End: Java / Spring Boot (Located in the `/backend` folder) ---
+
+* pom.xml:
+  - The core configuration file for Maven, the Java project manager. It defines the project's dependencies (libraries) like Spring Boot, the web server, and the SQLite database driver.
+
+* patents.db:
+  - The SQLite database file containing all the patent data. This file is directly accessed by the Java back-end.
+
+* src/main/resources/application.properties:
+  - A configuration file that tells Spring Boot how to connect to the `patents.db` database, including the database URL and the driver class name.
+
+* src/main/java/.../BackendApplication.java:
+  - The main entry point for the entire back-end. Running this file starts the Spring Boot application and the embedded web server, making the API ready for requests.
+
+* src/main/java/.../PatentController.java:
+  - The "Controller" layer of the API. This class listens for incoming web requests at specific URLs (like `/api/search`) and delegates the work to the PatentService. It handles the web-facing part of the back-end.
+
+* src/main/java/.../PatentService.java:
+  - The "Service" layer of the application. It contains the core logic for searching the database. It constructs and executes SQL queries using JdbcTemplate and returns the data to the controller.
+
+
+--- Front-End: React (Located in the `/frontend` folder) ---
+
+* package.json:
+  - The core configuration file for the React front-end. It lists all the JavaScript dependencies (like React and react-icons) and defines scripts like `npm start`.
+
+* src/App.js:
+  - The main component of the React application. It holds the primary state (search results, loading status, pagination) and the main API calling logic (`fetch`). It assembles the other components to form the application.
+
+* src/index.js:
+  - The top-level entry point for the React application. It renders the main `<App />` component into the `index.html` file.
+
+* src/App.css:
+  - The global stylesheet for the application. It contains all the CSS rules for styling the search bar, patent cards, layout, and colors.
+
+* src/components/SearchBar.js:
+  - A React component responsible for rendering the search input field and the search button. It manages the user's input text and communicates the final search term up to the App component.
+
+* src/components/ResultsList.js:
+  - A React component that receives the list of patent results and is responsible for rendering them as individual, styled cards on the screen.
+
+==============================================================================================================
+
+How to Run :
+
+- backend : mvn spring-boot:run
+- frontend: npm start

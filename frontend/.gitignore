@@ -1,0 +1,14 @@
+# Node.js dependencies
+/frontend/node_modules
+
+# Java build output
+/backend/target
+
+# Large data files
+/patent_data
+*.csv
+*.db
+
+# Log files and environment variables
+*.log
+.env
